@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Command } from 'cmdk';
-import { BiCheck, BiSearch } from 'react-icons/bi/index';
+import { BiCheck, BiSearch } from 'react-icons/bi';
 
 import { OPEN_SOUND_SEARCH } from '@/constants/events';
 import { sounds as soundCatalog } from '@/data/sounds';

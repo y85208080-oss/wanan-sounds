@@ -6,7 +6,7 @@ import {
   LuPause,
   LuPlay,
   LuRadio,
-} from 'react-icons/lu/index';
+} from 'react-icons/lu';
 
 import {
   Modal,

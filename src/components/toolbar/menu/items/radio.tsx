@@ -1,4 +1,4 @@
-import { LuRadioTower } from 'react-icons/lu/index';
+import { LuRadioTower } from 'react-icons/lu';
 
 import { Item } from '../item';
 

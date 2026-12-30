@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { BiPlay } from 'react-icons/bi/index';
-import { RiPlayListFill } from 'react-icons/ri/index';
+import { BiPlay } from 'react-icons/bi';
+import { RiPlayListFill } from 'react-icons/ri';
 import { Popover } from 'radix-ui';
 
 import { usePresetStore } from '@/stores/preset';

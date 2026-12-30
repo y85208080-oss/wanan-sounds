@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { IoMenu, IoClose } from 'react-icons/io5/index';
+import { IoMenu, IoClose } from 'react-icons/io5';
 import { DropdownMenu } from 'radix-ui';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { AnimatePresence, motion } from 'motion/react';

@@ -1,4 +1,4 @@
-import { BiSave } from 'react-icons/bi/index';
+import { BiSave } from 'react-icons/bi';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Variants } from 'motion/react';
 

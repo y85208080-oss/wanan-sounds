@@ -1,6 +1,6 @@
 import { useCallback, useEffect, forwardRef, useMemo } from 'react';
-import { ImSpinner9 } from 'react-icons/im/index';
-import { TbWaveSine } from 'react-icons/tb/index';
+import { ImSpinner9 } from 'react-icons/im';
+import { TbWaveSine } from 'react-icons/tb';
 
 import { Range } from './range';
 import { Favorite } from './favorite';

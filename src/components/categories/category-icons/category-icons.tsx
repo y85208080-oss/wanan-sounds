@@ -1,6 +1,6 @@
 import { sounds } from '@/data/sounds';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BiSearch } from 'react-icons/bi/index';
+import { BiSearch } from 'react-icons/bi';
 
 import styles from './category-icons.module.css';
 

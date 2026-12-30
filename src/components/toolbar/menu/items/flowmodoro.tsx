@@ -1,4 +1,4 @@
-import { TbClockUp } from 'react-icons/tb/index';
+import { TbClockUp } from 'react-icons/tb';
 
 import { Item } from '../item';
 

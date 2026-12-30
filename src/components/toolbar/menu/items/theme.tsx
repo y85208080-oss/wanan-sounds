@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LuLaptop, LuMoon, LuSun } from 'react-icons/lu/index';
+import { LuLaptop, LuMoon, LuSun } from 'react-icons/lu';
 
 import { Item } from '../item';
 

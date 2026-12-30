@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { FaUndo, FaPlay, FaPause, FaCheck } from 'react-icons/fa/index';
-import { IoMdSettings } from 'react-icons/io/index';
+import { FaUndo, FaPlay, FaPause, FaCheck } from 'react-icons/fa';
+import { IoMdSettings } from 'react-icons/io';
 
 import { Modal } from '@/components/modal';
 import { Button } from '../generics/button';

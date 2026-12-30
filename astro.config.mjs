@@ -54,7 +54,7 @@ export default defineConfig({ devToolbar: { enabled: false },
         theme_color: '#09090b',
       },
       registerType: 'prompt',
-      workbox: {
+      generateSW: {
         globPatterns: ['**/*.{html,js,css,svg,png,woff2}'],
         maximumFileSizeToCacheInBytes: 32 * 1024 * 1024,
         navigateFallback: base,
@@ -62,5 +62,4 @@ export default defineConfig({ devToolbar: { enabled: false },
     }),
   ],
 });
-
 

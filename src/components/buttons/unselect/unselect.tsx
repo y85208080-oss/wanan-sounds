@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { BiUndo, BiTrash } from 'react-icons/bi/index';
+import { BiUndo, BiTrash } from 'react-icons/bi';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Variants } from 'motion/react';
 import { useHotkeys } from 'react-hotkeys-hook';
