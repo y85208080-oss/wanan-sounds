@@ -1,0 +1,44 @@
+import { useRegisterSW } from 'virtual:pwa-register/react'; // eslint-disable-line
+
+import {
+  Modal,
+  ModalActions,
+  ModalButton,
+  ModalDescription,
+  ModalHeader,
+  ModalTitle,
+} from '@/components/modal';
+
+export function ReloadModal() {
+  const {
+    needRefresh: [needRefresh, setNeedRefresh],
+    updateServiceWorker,
+  } = useRegisterSW();
+
+  const close = () => {
+    setNeedRefresh(false);
+  };
+
+  return (
+    <Modal show={needRefresh} onClose={close}>
+      <ModalHeader>
+        <div>
+          <ModalTitle>发现更新</ModalTitle>
+          <ModalDescription>
+            New content available, click on reload button to update.
+          </ModalDescription>
+        </div>
+      </ModalHeader>
+
+      <ModalActions>
+        <ModalButton onClick={close}>关闭</ModalButton>
+        <ModalButton
+          variant="primary"
+          onClick={() => updateServiceWorker(true)}
+        >
+          Reload
+        </ModalButton>
+      </ModalActions>
+    </Modal>
+  );
+}

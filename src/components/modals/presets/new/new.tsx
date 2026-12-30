@@ -1,0 +1,69 @@
+import { useRef, useState, type FormEvent } from 'react';
+
+import { cn } from '@/helpers/styles';
+import { useSoundStore } from '@/stores/sound';
+import { usePresetStore } from '@/stores/preset';
+import { useSnackbar } from '@/contexts/snackbar';
+
+import styles from './new.module.css';
+
+export function New({ onSaved }: { onSaved?: () => void }) {
+  const [name, setName] = useState('');
+  const isSubmitting = useRef(false);
+
+  const noSelected = useSoundStore(state => state.noSelected());
+  const sounds = useSoundStore(state => state.sounds);
+  const addPreset = usePresetStore(state => state.addPreset);
+  const showSnackbar = useSnackbar();
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const label = name.trim();
+    if (!label || noSelected || isSubmitting.current) return;
+    isSubmitting.current = true;
+
+    const _sounds: Record<string, number> = {};
+
+    Object.keys(sounds)
+      .filter(id => sounds[id].isSelected)
+      .forEach(id => {
+        _sounds[id] = sounds[id].volume;
+      });
+
+    addPreset(label, _sounds);
+    showSnackbar('Mix saved.');
+
+    setName('');
+    onSaved?.();
+  };
+
+  return (
+    <div className={styles.new}>
+      <h3 className={styles.title}>保存当前混音</h3>
+
+      <form
+        className={cn(styles.form, noSelected && styles.disabled)}
+        onSubmit={handleSubmit}
+      >
+        <input
+          disabled={noSelected}
+          placeholder="为这组声音起个名字"
+          required
+          maxLength={60}
+          type="text"
+          value={name}
+          onChange={e => {
+            isSubmitting.current = false;
+            setName(e.target.value);
+          }}
+        />
+        <button disabled={noSelected}>保存</button>
+      </form>
+
+      {noSelected && (
+        <p className={styles.noSelected}>请先选择声音，再保存混音。</p>
+      )}
+    </div>
+  );
+}

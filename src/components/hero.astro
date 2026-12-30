@@ -1,0 +1,33 @@
+---
+import {count} from '@/lib/sounds';
+import '@/styles/quiet.css';
+---
+<section class="quiet-hero">
+<nav><a href="/">晚安片刻<small>THE QUIET HOURS</small></a><a href="#sound-library">声音馆 ↗</a></nav>
+<div class="landscape"><img src="/images/hero-background.webp" alt="安静的自然风景"/><div class="mist"></div></div>
+<div class="headline"><p>把时间，还给自己。</p><h1>万物渐静<br/><span>听见安宁。</span></h1><a href="#sound-library">进入声音馆 <span>↓</span></a></div>
+<div class="hero-bottom"><span>自然之声，自由相伴</span><span>01 — 慢下来</span><span>向下探索 ↓</span></div><div class="circle"></div>
+</section>
+<section class="quiet-intro reveal"><span>01 / 聆听</span><div><h2>不必赶往哪里。<br/>此刻，就很好。</h2><p>让雨落下，让风经过。<br/>在 {count()} 种声音里，找到属于你的安静。<br/>自由叠加，轻轻调整，留一段时间给自己。</p></div><i>静</i></section>
+<section class="water-interlude reveal" aria-label="静水动态画面">
+<video id="quiet-water" muted loop playsinline preload="none" aria-label="原创静水光影动画"><source src="/videos/quiet-water.webm" type="video/webm"/></video>
+<div class="water-caption"><span>给呼吸一点空间</span><p>如水一般，<br/>慢慢安静下来。</p></div>
+<button id="water-motion" type="button" aria-pressed="false">播放画面 ▷</button>
+</section>
+<div id="sound-library" class="library-intro reveal"><span>02 / 声音馆</span><h2>你的片刻，由你调和。</h2><p>选择喜欢的声音，自由叠加。播放、收藏与睡眠定时，随时可用。</p></div>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('will-reveal');observer.observe(el)})}
+
+const video=document.querySelector<HTMLVideoElement>('#quiet-water');
+const control=document.querySelector<HTMLButtonElement>('#water-motion');
+if(video && control){
+let manualPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const update=()=>{control.textContent=video.paused?'播放画面 ▷':'暂停画面 Ⅱ';control.setAttribute('aria-pressed',String(!video.paused))};
+const play=()=>{video.muted=true;video.play().then(update).catch(update)};
+control.addEventListener('click',()=>{manualPaused=!video.paused;if(video.paused)play();else video.pause();update()});
+video.addEventListener('pause',update);video.addEventListener('play',update);
+new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&!manualPaused)play();else video.pause()}},{threshold:.15}).observe(video);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});
+}
+</script>
+
