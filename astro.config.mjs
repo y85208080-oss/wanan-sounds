@@ -1,7 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
-import AstroPWA from '@vite-pwa/astro';
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 const base = process.env.DEPLOY_BASE || '/';
 
 export default defineConfig({ devToolbar: { enabled: false },
@@ -62,4 +62,5 @@ export default defineConfig({ devToolbar: { enabled: false },
     }),
   ],
 });
+
 
