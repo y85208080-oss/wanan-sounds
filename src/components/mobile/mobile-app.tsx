@@ -1,4 +1,5 @@
 import {useState,useEffect,useRef} from 'react';
+import {Howler} from 'howler';
 import {SceneBackground} from './scene-background';
 import {AnimatePresence,motion} from 'motion/react';
 import {sounds as library} from '@/data/sounds';
@@ -15,17 +16,17 @@ function Mobile(){
  const sound=useSoundStore(),settings=useSettingsStore(),presets=usePresetStore();
  const [tab,setTab]=useState('home'),[category,setCategory]=useState('nature'),[query,setQuery]=useState(''),[page,setPage]=useState(0),[mixPage,setMixPage]=useState(0);
  const [panel,setPanel]=useState(''),[name,setName]=useState(''),[end,setEnd]=useState<number|null>(null),[left,setLeft]=useState(0),[still,setStill]=useState(false),[note,setNote]=useState('');
+ const unlockAudio=()=>{Howler.autoUnlock=true;Howler.ctx?.resume().catch(()=>{});if(settings.globalVolume===0)settings.setGlobalVolume(.65)};
  const dialog=useRef<HTMLDialogElement>(null); const [direction,setDirection]=useState(1),[scene,setScene]=useState('lake'); const gesture=useRef<{x:number;y:number;ignore:boolean}|null>(null); const appRef=useRef<HTMLDivElement>(null); const order=['home','library','mix']; const go=(next:string)=>{if(next===tab)return;setDirection(order.indexOf(next)>order.indexOf(tab)?1:-1);setTab(next);};
  const selected=all.filter(s=>sound.sounds[s.id].isSelected); useEffect(()=>{if(!selected.length)useSoundStore.getState().pause()},[selected.length]);
- useEffect(()=>{setStill(matchMedia('(prefers-reduced-motion: reduce)').matches)},[]);
  useEffect(()=>{if(panel)dialog.current?.showModal();else dialog.current?.close()},[panel]);
  useEffect(()=>{if(!end){setLeft(0);return}const tick=()=>{const l=Math.max(0,end-Date.now());setLeft(l);if(!l){useSoundStore.getState().pause();setEnd(null);setNote('定时结束，晚安。')}};tick();const id=setInterval(tick,250);document.addEventListener('visibilitychange',tick);return()=>{clearInterval(id);document.removeEventListener('visibilitychange',tick)}},[end]);
  const filtered=all.filter(s=>query?s.label.includes(query):category==='favorites'?sound.sounds[s.id].isFavorite:library.categories.find(c=>c.id===category)?.sounds.some(x=>x.id===s.id));
  const maxPage=Math.max(1,Math.ceil(filtered.length/6));const safePage=Math.min(page,maxPage-1);
- const toggle=(id:string)=>{if(sound.sounds[id].isSelected)sound.unselect(id);else{sound.select(id);sound.play()}};
- const play=()=>{if(sound.isPlaying)sound.pause();else{if(!selected.length)sound.override({'light-rain':.4,'wind-in-trees':.2});sound.play()}};
+ const toggle=(id:string)=>{if(sound.sounds[id].isSelected)sound.unselect(id);else{unlockAudio();sound.select(id);sound.play()}};
+ const play=()=>{if(sound.isPlaying)sound.pause();else{unlockAudio();if(!selected.length)sound.override({'light-rain':.4,'wind-in-trees':.2});sound.play()}};
  const fade=end&&left<10000?left/10000:1;
- const mix=(values:Record<string,number>)=>{sound.override(values,true);sound.play();go('home')};
+ const mix=(values:Record<string,number>)=>{unlockAudio();sound.override(values,true);sound.play();go('home')};
 return <div ref={appRef} className={'phone-app tab-'+tab+(sound.isPlaying?' is-playing':'')+(still?' motion-paused':'')} onTouchStart={e=>{const t=e.touches[0];gesture.current={x:t.clientX,y:t.clientY,ignore:!!(e.target as HTMLElement).closest('input,dialog')};}} onTouchMove={e=>{const start=gesture.current;if(!start||start.ignore||panel)return;const dx=e.touches[0].clientX-start.x,dy=e.touches[0].clientY-start.y;if(Math.abs(dx)>Math.abs(dy)*1.2&&!still){appRef.current?.style.setProperty('--swipe-shift',(14*Math.tanh(dx/180))+'px');appRef.current?.style.setProperty('--drag-blur',Math.min(2.2,Math.abs(dx)/100)+'px')}}} onTouchCancel={()=>{gesture.current=null;appRef.current?.style.setProperty('--swipe-shift','0px');appRef.current?.style.setProperty('--drag-blur','0px')}} onTouchEnd={e=>{const start=gesture.current;gesture.current=null;appRef.current?.style.setProperty('--swipe-shift','0px');appRef.current?.style.setProperty('--drag-blur','0px');if(!start||start.ignore||panel)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4){const i=Math.max(0,Math.min(2,order.indexOf(tab)+(dx<0?1:-1)));go(order[i]);}}}>
  <SceneBackground still={still} tab={tab} scene={scene}/>
  <header className="app-header"><div><strong>晚安片刻</strong><span>把时间，还给自己</span></div><button className="round" aria-label={still?'开启动效':'暂停动效'} onClick={()=>setStill(!still)}>{still?'◌':'≈'}</button></header>
@@ -58,6 +59,7 @@ return <div ref={appRef} className={'phone-app tab-'+tab+(sound.isPlaying?' is-p
  </div>
 }
 export default function MobileApp(){return <StoreConsumer><Mobile/></StoreConsumer>}
+
 
 
 

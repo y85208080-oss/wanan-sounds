@@ -38,3 +38,7 @@
 .diy-hook{font-size:11px}
 .library-screen,.mix-screen{background:linear-gradient(145deg,#b7cabb25,#173b3c8c);backdrop-filter:blur(24px) saturate(115%);-webkit-backdrop-filter:blur(24px) saturate(115%)}
 @media(max-height:600px){.diy-entry{padding:9px 14px;border-radius:15px}.touch-hint .diy-entry span{font-size:12px;margin-bottom:4px}.touch-hint .diy-entry small{font-size:9px}.touch-hint{min-height:58px}}
+.scene-background{background-image:url('/wanan-sounds/images/forest-lake.jpg')}
+.scene-background:not(:has(video.ready)){animation:scene-fallback-drift 18s ease-in-out infinite alternate}
+@keyframes scene-fallback-drift{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.09) translateX(1%)}}
+
