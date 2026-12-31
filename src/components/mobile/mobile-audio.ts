@@ -9,7 +9,7 @@ let unlocked = false;
 function player(id: string) {
   let audio = players.get(id);
   if (!audio) {
-    audio = new Audio(sources.get(id));
+    audio = new Audio(sources.get(id)?.replace('/sounds/', '/sounds-mobile/'));
     audio.loop = true;
     audio.preload = 'none';
     audio.addEventListener('error', () => window.dispatchEvent(new CustomEvent('sleep-audio-error')));
